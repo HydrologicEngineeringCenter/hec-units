@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import mil.army.usace.hec.units.AbstractParameter;
 import net.hobbyscience.database.Conversion;
 import net.hobbyscience.database.ConversionMethod;
 import net.hobbyscience.database.methods.*;
@@ -25,7 +26,7 @@ import java.util.stream.Collectors;
 public class Loader {
     private static final Logger log = Logger.getLogger(Loader.class.getName());
 
-    private ArrayList<String> dimensions = new ArrayList<>();
+    private ArrayList<Dimension> dimensions = new ArrayList<>();
     private Map<String,Unit> unitDefinitions = null;
     private HashSet<Conversion> conversions = new HashSet<>();
     private Map<String,String> constants = null;
@@ -41,7 +42,7 @@ public class Loader {
 
         dimensions = mapper.readValue(
             getData("hec/units/units_and_parameters/dimensions.json"),
-            new TypeReference<ArrayList<String>>(){});
+            new TypeReference<ArrayList<Dimension>>(){});
 
 
         unitDefinitions = mapper.readValue(
@@ -109,7 +110,7 @@ public class Loader {
         return tmp;
     }
 
-    public List<String> getDimensions() {
+    public List<Dimension> getDimensions() {
         return Collections.unmodifiableList(dimensions);
     }
 

@@ -91,7 +91,7 @@ writer.println("// ';'-delimited; '//' and blank lines ignored.");
             for (var dimension: dimensions) {
                 writer.println();
 
-                writer.println("//" + dimension);
+                writer.println("//" + dimension.name());
 
 
                 final var currentUnits = units.stream()
@@ -122,7 +122,7 @@ writer.println("// ';'-delimited; '//' and blank lines ignored.");
                 });
 
                 writer.println();
-                writer.println("//" + dimension + " Conversions");
+                writer.println("//" + dimension.name() + " Conversions");
 
                 unitsToRender.forEach((system, fromUnitsList) -> {
                     final var currentConversions = conversions.stream()
