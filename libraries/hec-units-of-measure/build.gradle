@@ -4,7 +4,7 @@ plugins {
     id 'java-library'
 }
 
-def outputDir = project.layout.buildDir.dir("generated/sources/units")
+def genSrcDir = project.layout.buildDir.dir("generated/sources/units/")
 
 configurations {
     unitGen
@@ -14,42 +14,39 @@ configurations {
 sourceSets {
     generator {
     }
-
-    generatedUnits {
+    units {
         java {
-            srcDir outputDir
+            srcDirs = [genSrcDir]
+            include '**/*.java'
         }
     }
 }
 
 jar {
-    from sourceSets.generatedUnits.output
 }
-
 
 dependencies {
     unitGen(project(":units"))
     generatorImplementation(project(":units"))
-    generatedUnitsImplementation(libs.tech.units.indriya)
-    implementation(sourceSets.generatedUnits.output)
-    implementation(libs.tech.units.indriya)
+    unitsImplementation(libs.tech.units.indriya)
+    api(sourceSets.units.output)
 }
 
 def genUnitsOfMeasure = tasks.register('generateUnitsOfMeasure', JavaExec) {
     dependsOn compileGeneratorJava
     classpath = sourceSets.generator.runtimeClasspath
     mainClass = 'mil.army.usace.hec.units.GenUnitsOfMeasure'
-    args = [outputDir.get()]
-    outputs.dir(outputDir)
-}
-
-tasks.named("compileGeneratedUnitsJava") {
-    dependsOn(genUnitsOfMeasure)
+    args = [genSrcDir.get()]
+    outputs.dir(genSrcDir)
 }
 
 tasks.named("compileJava") {
-     dependsOn("compileGeneratorJava")
+    dependsOn("compileGeneratorJava")
+    dependsOn("compileUnitsJava")
 }
 
+tasks.named("compileUnitsJava") {
+    dependsOn(genUnitsOfMeasure)
+}
 
 compileJava.dependsOn genUnitsOfMeasure

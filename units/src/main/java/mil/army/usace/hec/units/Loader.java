@@ -5,7 +5,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import mil.army.usace.hec.units.AbstractParameter;
+import mil.army.usace.hec.units.Dimension;
 import net.hobbyscience.database.Conversion;
 import net.hobbyscience.database.ConversionMethod;
 import net.hobbyscience.database.methods.*;
