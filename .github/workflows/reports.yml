@@ -52,10 +52,13 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           name: "pr_${{ github.event.workflow_run.id }}"
       - name: Set PR Number
+        id: pr_out
         run: |
           echo "PR=`cat pr.txt`" >> "$GITHUB_OUTPUT"
       - name: Generate Report on current
         uses: actions/github-script@v9.0.0
+        env:
+          PR: ${{ steps.pr_out.outputs.PR }}
         with:
           script: |
             const fs = require('fs');
