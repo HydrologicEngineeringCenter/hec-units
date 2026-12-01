@@ -5,7 +5,7 @@
     {"name": "Areal Volume Rate", "symbol": "L*T^-1"},
     {"name": "Conductance", "symbol": "M^-2*L^-2*T^3*I^2"},
     {"name": "Conductivity", "symbol": "M^-1*L-^3*T^3*I^-2"},
-    {"name": "Count", "symbol": "N"},
+    {"name": "Amount", "symbol": "1"},
     {"name": "Currency", "symbol": "$"},
     {"name": "Elapsed Time", "symbol": "T"},
     {"name": "Electromotive Potential", "symbol": "M*L^2*T^-3*I-1"},

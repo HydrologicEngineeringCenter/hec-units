@@ -128,7 +128,7 @@
         "aliases": ["umhos/cm","UMHO/CM","UMHOS/CM"]
     },
     {
-        "dimension": "Count",
+        "dimension": "Amount",
         "abbr": "unit",
         "system": "NULL",
         "name": "Count",

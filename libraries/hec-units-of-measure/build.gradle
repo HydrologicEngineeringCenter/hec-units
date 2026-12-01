@@ -28,6 +28,7 @@ jar {
 dependencies {
     unitGen(project(":units"))
     generatorImplementation(project(":units"))
+    generatorImplementation(libs.tech.units.indriya)
     unitsImplementation(libs.tech.units.indriya)
     api(sourceSets.units.output)
 }

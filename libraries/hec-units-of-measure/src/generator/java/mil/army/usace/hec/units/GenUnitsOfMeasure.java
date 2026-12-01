@@ -8,6 +8,7 @@ import java.util.Map;
 
 import mil.army.usace.hec.units.Loader;
 import mil.army.usace.hec.units.Unit;
+import tech.units.indriya.unit.UnitDimension;
 import mil.army.usace.hec.units.Quantities;
 
 
@@ -65,7 +66,8 @@ public class GenUnitsOfMeasure {
             writer.println();
             writer.println("import tech.units.indriya.unit.UnitDimension;");
             writer.println("import tech.units.indriya.unit.BaseUnit;");
-            writer.println("import mil.army.usace.hec.units.uom.HecDimensions;");
+            writer.println("import static tech.units.indriya.unit.UnitDimension.*;");
+            writer.println("import static mil.army.usace.hec.units.uom.HecDimensions.*;");
             writer.println("import javax.measure.Dimension;");
             writer.println("import javax.measure.quantity.*;");
             writer.println("import javax.measure.Unit;");
@@ -77,7 +79,7 @@ public class GenUnitsOfMeasure {
                 final String name = unit.getName();
                 final String symbol = unit.getAbbreviation();
                 if (unit.getSystem().equalsIgnoreCase("NULL") || unit.getSystem().equalsIgnoreCase("SI")) {
-                    writer.println(String.format("\tpublic static final Unit<?> %s = new BaseUnit<>(\"%s\", \"%s\", HecDimensions.%s);",
+                    writer.println(String.format("\tpublic static final Unit<?> %s = new BaseUnit<>(\"%s\", \"%s\", %s);",
                                                  name.toUpperCase().replace(" ", "_").replace("-","_").replace("1000", "Thousand"),
                                                  symbol,
                                                  name,
@@ -102,12 +104,14 @@ public class GenUnitsOfMeasure {
 
             writer.println("public class HecDimensions {");
             for (var dimension: dimensions) {
-                final String name = dimension.name();
-                final String symbol = dimension.symbol();
-                writer.println(String.format("\tpublic static final Dimension %s = UnitDimension.parse('%s');",
-                                                dimensionName(name),
-                                                symbol.length() == 1 ? symbol : "_"));
-                writer.println();
+                if (!dimensionInRef(dimension)) {
+                    final String name = dimension.name();
+                    final String symbol = dimension.symbol();
+                    writer.println(String.format("\tpublic static final Dimension %s = UnitDimension.parse('%s');",
+                                                    dimensionName(name),
+                                                    symbol.length() == 1 ? symbol : "_"));
+                    writer.println();
+                }
             }
 
             writer.println("}");
@@ -117,5 +121,20 @@ public class GenUnitsOfMeasure {
 
     private static String dimensionName(String dimension) {
         return dimension.toUpperCase().replace(" ", "_");
+    }
+
+    private static boolean dimensionInRef(Dimension dimension) {
+        boolean ret = false;
+        Class<UnitDimension> refClass = UnitDimension.class;
+        for (var field: refClass.getDeclaredFields()) {
+            System.out.println(String.format("%s vs %s, %s", field.getName(), dimensionName(dimension.name()), field.getType().getName()));
+            if (field.getType().isAssignableFrom(javax.measure.Dimension.class) &&
+                field.getName().equals(dimensionName(dimension.name()))) {
+                    System.out.println("Found it");
+                    ret = true;
+                    break;
+            }
+        }
+        return ret;
     }
 }
