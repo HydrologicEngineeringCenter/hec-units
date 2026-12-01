@@ -77,11 +77,11 @@ public class GenUnitsOfMeasure {
                 final String name = unit.getName();
                 final String symbol = unit.getAbbreviation();
                 if (unit.getSystem().equalsIgnoreCase("NULL") || unit.getSystem().equalsIgnoreCase("SI")) {
-                    writer.println(String.format("\tpublic static final Unit<HecDimensions.%s> %s = new BaseUnit<>(\"%s\", \"%s\");",
-                                                 dimensionName(unit.getDimension()),
+                    writer.println(String.format("\tpublic static final Unit<?> %s = new BaseUnit<>(\"%s\", \"%s\", HecDimensions.%s);",
                                                  name.toUpperCase().replace(" ", "_").replace("-","_").replace("1000", "Thousand"),
                                                  symbol,
-                                                 name
+                                                 name,
+                                                 dimensionName(unit.getDimension())
                                                 ));
                 }
             }

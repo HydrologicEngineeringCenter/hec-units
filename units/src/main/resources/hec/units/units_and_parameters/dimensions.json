@@ -29,7 +29,7 @@
     {"name": "Frequency", "symbol": "H"},
     {"name": "Currency Per Volume", "symbol": ""},
     {"name": "Quantity Per Length", "symbol": ""},
-    {"name": "Temerature Index", "symbol": ""},
+    {"name": "Temperature Index", "symbol": ""},
     {"name": "Mass", "symbol": "M"},
     {"name": "Mass Rate", "symbol": ""},
     {"name": "Depth Velocity", "symbol": ""}
