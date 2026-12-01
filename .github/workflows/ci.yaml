@@ -65,7 +65,9 @@ jobs:
           status: ${{ steps.conversions-percent.outputs.percent }} %
           file: unit_conversions
           run_id: ${{ github.run_id }}
-
+      - name: Test Libraries
+        run: |
+          ./gradlew test --info
       - name: Unit Generation Coverage
         id: unit-coverage
         run: |
