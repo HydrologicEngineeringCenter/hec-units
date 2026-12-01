@@ -14,3 +14,6 @@ project(":graph-viz").projectDir = file("tools/graph-viz")
 
 include 'units-graph-viz'
 project(":units-graph-viz").projectDir = file("tools/units-graph-viz")
+
+include 'hec-units-of-measure'
+project(":hec-units-of-measure").projectDir = file("libraries/hec-units-of-measure")
